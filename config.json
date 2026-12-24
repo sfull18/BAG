@@ -1,0 +1,93 @@
+{
+  "studio": {
+    "name": "Brookland Arts & Gifts",
+    "tagline": "Make something with your hands.",
+    "address": "3924 12th St NE, Washington, DC 20017",
+    "phone": "(202) 957-3424",
+    "email": "brooklandartsandgifts@gmail.com",
+    "timezone": "America/New_York"
+  },
+  "closedDates": [
+    { "date": "2026-12-25", "reason": "Christmas Day" },
+    { "date": "2027-01-01", "reason": "New Year's Day" },
+    { "from": "2027-07-03", "to": "2027-07-05", "reason": "Independence Day weekend" }
+  ],
+  "shipping": {
+    "pickupEnabled": true,
+    "processingTime": "Free shipping on all orders. Orders ship within 2–3 business days (US only).",
+    "pickupInstructions": "Pick up at the studio during open hours. We'll email you when your order is ready."
+  },
+  "gallery": {
+    "title": "Everyday Crafts",
+    "subtitle": "Quick, giftable projects you can finish in a single visit. No experience needed.",
+    "items": [
+      { "title": "Phone Case Charming", "caption": "Dress up a case with charms, chains and beads.", "image": "" },
+      { "title": "Figurine Paint Pour", "caption": "Swirl poured paint over a figurine for a one-of-a-kind finish.", "image": "" },
+      { "title": "Trinket Box Decorating", "caption": "Paint, gem and embellish a keepsake box.", "image": "" },
+      { "title": "Charm Bracelet Making", "caption": "Make one of a kind jewelry pieces for your collection.", "image": "" },
+      { "title": "Charger Plug Bedazzling", "caption": "Add sparkle to your everyday charger.", "image": "" },
+      { "title": "Picture Frame Bedazzling", "caption": "Frame a favorite photo with crystals and pearls.", "image": "" },
+      { "title": "Bag Charm Bundling", "caption": "Mix charms and tassels into a custom bag accessory.", "image": "" },
+      { "title": "And more!", "caption": "New projects all the time. Ask what's on the table today.", "image": "" }
+    ]
+  },
+  "activities": [
+    {
+      "title": "Open Studio",
+      "tag": "Drop-in",
+      "description": "Pull up a seat at the big table and work on one of our in-store crafts, or try something new. Supplies are available in the shop.",
+      "schedule": "Tuesday–Sunday, see times below",
+      "images": [],
+      "link": "#reserve",
+      "linkLabel": "Reserve a seat"
+    },
+    {
+      "title": "Craft Hour Workshops",
+      "tag": "Weekly",
+      "description": "Guided, mess-friendly projects for makers of all ages. All welcome to stay and craft with the crew!",
+      "schedule": "Saturdays 4:00 PM/Sundays 2:00 PM",
+      "images": [],
+      "link": "#workshops",
+      "linkLabel": "See workshops"
+    },
+    {
+      "title": "Seasonal Pop-Up Market",
+      "tag": "Seasonal",
+      "description": "Local makers, handmade gifts and live demos in the shop. Browse, chat and pick up something one of a kind.",
+      "schedule": "First Sunday of the month",
+      "images": []
+    },
+    {
+      "title": "Private Events",
+      "tag": "By booking",
+      "description": "Birthdays, showers and team outings with the whole studio to yourselves.",
+      "images": [],
+      "link": "#parties",
+      "linkLabel": "Plan a party"
+    }
+  ],
+  "reservations": {
+    "label": "Open Studio",
+    "description": "Reserve a seat at the studio table for drop-in making time. Materials available to buy on site.",
+    "slotMinutes": 60,
+    "capacityPerSlot": 12,
+    "maxPartySize": 5,
+    "daysAhead": 90,
+    "hours": {
+      "0": [],
+      "1": [],
+      "2": ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+      "3": ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+      "4": ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+      "5": ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"],
+      "6": ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"]
+    }
+  },
+  "parties": {
+    "depositCents": 2500,
+    "minGuests": 5,
+    "maxGuests": 12,
+    "types": ["Birthday", "Bridal / Bachelorette", "Corporate / Team Building", "Kids Party", "Other celebration"],
+    "startTimes": ["12:00", "13:00", "14:00", "15:00", "16:00", "17:00"]
+  }
+}

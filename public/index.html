@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brookland Arts & Gifts</title>
+<meta name="description" content="Craft workshops, open studio, private parties and a small shop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<script src="https://kit.fontawesome.com/0330022a04.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div id="demo-banner" hidden>Demo mode — sample data and simulated payments. Add Square credentials in <code>.env</code> to go live.</div>
+<header class="nav">
+  <img src="imageedit_1_7462436949.png" class="resized-img"> 
+   <a class="brand" href="#top" id="brand">Studio</a>
+  <nav>
+    <a href="#workshops">Workshops</a><a href="#crafts">Crafts</a><a href="#activities">In-Store</a><a href="#reserve">Reserve</a><a href="#parties">Parties</a><a href="#shop">Shop</a>
+  </nav>
+  <button class="cart-btn" id="cart-open" aria-label="Open cart">Cart <span id="cart-count">0</span></button>
+</header>
+
+<main id="top">
+  <section class="hero" >
+    
+   <!-- <p class="eyebrow" style="font-weight: bold;">Workshops · Open studio · Parties · Shop</p> --> 
+    <h1 id="tagline">Make something with your hands.</h1>
+    <p class="lead">Small classes, good company and all the materials you need. No experience required.</p>
+    <div class="cta"><a class="btn" href="#workshops">See workshops</a><a class="btn ghost" href="#reserve">Reserve a seat</a></div>
+  </section>
+  
+<div style="background-image: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('beary.png'); background-position: bottom right;
+  background-repeat: no-repeat;
+  background-attachment: fixed; ">
+  
+
+  <section id="crafts" class="gallery-sec" style="background-color:rgb(241 191 49 / 50%);">
+    <div class="wrap"><h2 id="gal-title">Everyday Crafts</h2><p class="sub" id="gal-sub"></p></div>
+    <div class="gal-wrap" id="gal-wrap">
+      <div class="gallery" id="gallery-grid"></div>
+      <div class="gal-ctl">
+        <button type="button" class="gal-btn" id="gal-prev" aria-label="Previous project"><i class="fa-solid fa-caret-left"></i></i></button>
+        <span class="gal-status" id="gal-status" aria-live="polite" aria-atomic="true"></span>
+        <button type="button" class="gal-btn" id="gal-next" aria-label="Next project"><i class="fa-solid fa-caret-right"></i></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="activities"><div class="wrap">
+    <h2 id="act-title">In the studio</h2><p class="sub" id="act-sub">Drop-ins, weekly gatherings and seasonal fun. Come see what's happening.</p>
+    <div class="grid act-grid" id="activity-grid"></div>
+  </div></section>
+
+  <section id="reserve" class="tint" style="background-color:rgb(248 146 10 / 50%);"><div class="wrap narrow" >
+    <h2 id="res-title">Open Studio</h2><p class="sub" id="res-desc"></p>
+    <form id="res-form" class="card form">
+      <div class="row"><label>Date<input type="date" name="date" required></label>
+      <label>Seats<select name="partySize"></select></label></div>
+      <div id="slots" class="slots"><span class="muted">Choose a date to see times.</span></div>
+      <div class="row"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email"></label></div>
+      <div class="row"><label>Phone <small>(optional)</small><input name="phone" autocomplete="tel"></label><label>Notes <small>(optional)</small><input name="notes" placeholder="Allergies, first-timers…"></label></div>
+      <button class="btn" type="submit">Reserve</button><p class="msg" id="res-msg" role="status"></p>
+    </form>
+  </div></section>
+
+  <section id="workshops"><div class="wrap">
+    <h2>Craft Hour Workshops</h2><p class="sub">Pick a date and grab your tickets.</p>
+    <div class="grid" id="workshop-grid"><p class="muted">Loading…</p></div>
+  </div></section>
+
+  <section id="parties" class="tint" style="background-color:rgb(241 191 49 / 50%);"><div class="wrap narrow" >
+    <h2>Private parties</h2><p class="sub" id="party-sub"></p>
+    <form id="party-form" class="card form">
+      <div class="row"><label>Occasion<select name="type"></select></label><label>Guests<input type="number" name="guests" required></label></div>
+      <div class="row"><label>Date<input type="date" name="date" required></label><label>Start time<select name="time"></select></label></div>
+      <label>Anything we should know?<textarea name="notes" rows="3" placeholder="Theme, project ideas…"></textarea></label>
+      <div class="row"><label>Name<input name="name" required></label><label>Email<input type="email" name="email" required></label></div>
+      <label>Phone <small>(optional)</small><input name="phone"></label>
+      <div class="pay-box"><strong id="deposit-line"></strong><div id="party-card" class="card-el"></div></div>
+      <button class="btn" type="submit" id="party-submit">Book party</button><p class="msg" id="party-msg" role="status"></p>
+    </form>
+  </div></section>
+
+  <section id="shop" class="tint" style="background-color: rgb(154 197 63 / 50%)"><div class="wrap">
+    <h2>Shop</h2><p class="sub">Gifts and take-home kits.</p>
+    <div class="grid" id="product-grid"><p class="muted">Loading…</p></div>
+  </div></section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap foot">
+   <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2157.8253808832415!2d-76.9905988!3d38.93793360000001!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89b7c7b3f1716e3f%3A0xc7987b436508dc4a!2sBrookland%20Arts%20and%20Gifts!5e1!3m2!1sen!2sus!4v1797869290219!5m2!1sen!2sus" width="200" height="200" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    <div><strong id="f-name"></strong><br><span id="f-addr"></span><br><span id="f-contact"></span></div>
+    <form id="news-form" class="news">
+      <strong>Monthly newsletter</strong><span class="muted">New workshops and shop picks, once a month.</span>
+      <div class="row"><input name="name" placeholder="First name"><input type="email" name="email" placeholder="Email" required><button class="btn sm">Join</button></div>
+      <p class="msg" id="news-msg" role="status"></p>
+    </form>
+  </div>
+</footer>
+
+<aside id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer-head"><h3>Your cart</h3><button class="x" id="cart-close" aria-label="Close">×</button></div>
+  <div id="cart-lines"></div>
+  <div class="drawer-foot"><div class="total"><span>Total</span><strong id="cart-total">$0.00</strong></div><button class="btn block" id="checkout-btn">Checkout</button></div>
+</aside>
+<div id="scrim" class="scrim" hidden></div>
+
+<dialog id="checkout">
+  <form method="dialog" class="dlg-head"><h3>Checkout</h3><button class="x" aria-label="Close">×</button></form>
+  <form id="checkout-form" class="form">
+    <div id="checkout-summary" class="summary"></div>
+    <div class="row"><label>Name<input name="name" required autocomplete="name"></label><label>Email<input type="email" name="email" required autocomplete="email"></label></div>
+    <label>Phone <small>(optional)</small><input name="phone" autocomplete="tel"></label>
+    <fieldset id="ship-box" class="ship-box" hidden>
+      <legend>Delivery</legend>
+      <label class="check opt"><input type="radio" name="fulfillment" value="shipment" checked> <span>Ship to me <strong>· Free shipping</strong></span></label>
+      <label class="check opt" id="pickup-opt"><input type="radio" name="fulfillment" value="pickup"> <span>Pick up at the studio <strong>· Free</strong></span></label>
+      <div id="ship-fields" class="form">
+        <label>Street address<input name="line1" autocomplete="address-line1"></label>
+        <label>Apt, suite, etc. <small>(optional)</small><input name="line2" autocomplete="address-line2"></label>
+        <div class="row3"><label>City<input name="city" autocomplete="address-level2"></label>
+        <label>State<select name="state" autocomplete="address-level1"></select></label>
+        <label>ZIP<input name="zip" inputmode="numeric" pattern="\d{5}(-\d{4})?" maxlength="10" autocomplete="postal-code"></label></div>
+        <p class="muted small">We currently ship within the United States only.</p>
+      </div>
+      <p id="ship-info" class="muted small"></p>
+    </fieldset>
+    <label class="check"><input type="checkbox" name="news" checked> Send me the monthly newsletter</label>
+    <div id="checkout-card" class="card-el"></div>
+    <button class="btn block" id="pay-btn" type="submit">Pay</button><p class="msg" id="checkout-msg" role="status"></p>
+  </form>
+  <div id="checkout-done" hidden></div>
+</dialog>
+<dialog id="lightbox"><button class="x" aria-label="Close">×</button><img id="lb-img" alt=""><p id="lb-cap"></p></dialog>
+<script src="app.js"></script>
+</body>
+</html>

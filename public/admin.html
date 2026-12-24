@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Bookings admin</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:900px;margin:0 auto;padding:24px}.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:12px 0 20px}
+.bar select,.bar input{width:auto}.day{margin:22px 0 8px;font:600 20px Fraunces,serif}
+.bk{background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin-bottom:8px;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:start}
+.bk.party{border-left:4px solid var(--accent)}.bk.cancelled{opacity:.5}.time{font-weight:600;white-space:nowrap}
+.tag{font-size:11px;text-transform:uppercase;letter-spacing:.08em;padding:2px 7px;border-radius:99px;background:var(--tint);color:var(--muted)}
+.tag.new{background:var(--accent);color:#fff}.tag.held{background:#e8c26a;color:#3b2f27}
+.bk small{color:var(--muted);display:block}
+</style></head><body>
+<div class="wrap">
+  <h1 style="font-family:Fraunces,serif;margin:0">Bookings</h1>
+  <div class="bar">
+    <select id="f-kind"><option value="">All types</option><option value="reservation">Open Studio</option><option value="party">Parties</option></select>
+    <select id="f-when"><option value="upcoming">Upcoming</option><option value="past">Past</option><option value="all">All</option></select>
+    <button class="btn sm" id="refresh">Refresh</button><button class="btn sm ghost" id="csv">Download CSV</button>
+    <span id="status" class="muted"></span>
+  </div>
+  <div id="list"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let token=''; try{token=sessionStorage.getItem('adm')||''}catch{}
+if(!token){token=prompt('Admin token')||'';try{sessionStorage.setItem('adm',token)}catch{}}
+const H=()=>({Authorization:'Bearer '+token});
+let data=[], seen=''; try{seen=localStorage.getItem('seen')||''}catch{}
+const fmt=t=>{const[h,m]=t.split(':').map(Number);return`${h%12||12}:${String(m).padStart(2,'0')} ${h<12?'AM':'PM'}`};
+async function load(){
+  const r=await fetch('/api/admin/bookings',{headers:H()});
+  if(r.status===401){try{sessionStorage.removeItem('adm')}catch{};$('#list').innerHTML='<p class="msg err">Wrong token. Reload to try again.</p>';return}
+  data=await r.json(); render();
+  const newest=data.reduce((m,b)=>b.createdAt>m?b.createdAt:m,''); try{localStorage.setItem('seen',newest)}catch{}
+}
+function render(){
+  const today=new Date().toISOString().slice(0,10); // dates are studio-local strings; compare as text
+  const k=$('#f-kind').value,w=$('#f-when').value;
+  let rows=data.filter(b=>(!k||b.kind===k)&&(w==='all'||(w==='upcoming'?b.date>=today:b.date<today)));
+  rows.sort((a,b)=>(a.date+a.time).localeCompare(b.date+b.time)); if(w==='past')rows.reverse();
+  const newCount=rows.filter(b=>b.createdAt>seen&&b.status!=='cancelled').length;
+  $('#status').textContent=`${rows.length} booking${rows.length===1?'':'s'}`+(newCount?` · ${newCount} new since your last visit`:'');
+  let day='',html='';
+  for(const b of rows){
+    if(b.date!==day){day=b.date;html+=`<div class="day">${new Date(b.date+'T12:00:00').toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'})}</div>`}
+    const c=b.contact||{};
+    html+=`<div class="bk ${b.kind} ${b.status==='cancelled'?'cancelled':''}">
+      <div class="time">${fmt(b.time)}</div>
+      <div><strong>${esc(c.name)}</strong> · ${b.kind==='party'?`Party (${esc(b.type||'')}) · ${b.guests} guests`:`Open Studio · ${b.partySize} seat${b.partySize>1?'s':''}`}
+        ${b.createdAt>seen&&b.status!=='cancelled'?'<span class="tag new">new</span>':''}${b.status!=='confirmed'?` <span class="tag ${b.status}">${esc(b.status)}</span>`:''}
+        <small>${esc(c.email)} ${esc(c.phone||'')}</small>${b.notes?`<small>“${esc(b.notes)}”</small>`:''}
+        ${b.paymentId?`<small>Deposit paid · Square payment ${esc(b.paymentId)}</small>`:''}<small>Ref ${esc(b.id)}</small></div>
+      <div>${b.status==='cancelled'||b.status==='held'?'':`<button class="link" data-c="${esc(b.id)}">Cancel</button>`}</div></div>`;
+  }
+  $('#list').innerHTML=html||'<p class="muted">No bookings to show.</p>';
+}
+$('#list').addEventListener('click',async e=>{
+  const id=e.target.dataset.c; if(!id)return;
+  const b=data.find(x=>x.id===id);
+  if(!confirm('Cancel this booking and free the time slot?'+(b.paymentId?'\n\nThe deposit is NOT refunded automatically — refund it in your Square Dashboard.':'')))return;
+  await fetch(`/api/admin/bookings/${id}/cancel`,{method:'POST',headers:H()}); load();
+});
+$('#csv').onclick=()=>{
+  const rows=[['Date','Time','Type','Status','Name','Email','Phone','Seats/Guests','Occasion','Notes','Deposit payment','Ref','Created']].concat(data.map(b=>[b.date,b.time,b.kind,b.status,b.contact?.name,b.contact?.email,b.contact?.phone,b.partySize||b.guests,b.type,b.notes,b.paymentId,b.id,b.createdAt]));
+  const csv=rows.map(r=>r.map(v=>`"${String(v??'').replace(/"/g,'""')}"`).join(',')).join('\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='bookings.csv';a.click();
+};
+['#f-kind','#f-when'].forEach(s=>$(s).addEventListener('change',render)); $('#refresh').onclick=load; load(); setInterval(load,60000);
+</script></body></html>

@@ -1,0 +1,15 @@
+{
+  "name": "studio-site",
+  "version": "1.0.0",
+  "description": "Craft studio website: workshops, reservations, private parties, shop and monthly newsletter, powered by Square",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": { "node": ">=18" },
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "nodemailer": "^6.9.14"
+  }
+}

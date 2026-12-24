@@ -1,0 +1,154 @@
+{
+ "categories": [
+  {
+   "id": "c1",
+   "name": "Workshops"
+  },
+  {
+   "id": "c2",
+   "name": "Shop"
+  }
+ ],
+ "items": [
+  {
+   "id": "w1",
+   "name": "Wheel Throwing 101",
+   "description": "Learn centering, pulling walls and trimming. Two bowls to take home (fired & glazed, ready in 3 weeks).",
+   "category": "Workshops",
+   "image": null,
+   "variations": [
+    {
+     "id": "w1a",
+     "name": "Sat Jan 10 \u00b7 1:00 PM",
+     "price": 6500,
+     "available": 6
+    },
+    {
+     "id": "w1b",
+     "name": "Sat Jan 24 \u00b7 1:00 PM",
+     "price": 6500,
+     "available": 0
+    },
+    {
+     "id": "w1c",
+     "name": "Sat Feb 7 \u00b7 1:00 PM",
+     "price": 6500,
+     "available": 10
+    }
+   ]
+  },
+  {
+   "id": "w2",
+   "name": "Botanical Watercolor Night",
+   "description": "Relaxed evening of loose florals. All paints, paper and a glass of something nice included.",
+   "category": "Workshops",
+   "image": null,
+   "variations": [
+    {
+     "id": "w2a",
+     "name": "Thu Jan 15 \u00b7 6:30 PM",
+     "price": 4500,
+     "available": 12
+    },
+    {
+     "id": "w2b",
+     "name": "Thu Feb 12 \u00b7 6:30 PM",
+     "price": 4500,
+     "available": 12
+    }
+   ]
+  },
+  {
+   "id": "w3",
+   "name": "Hand-Poured Soy Candles",
+   "description": "Blend scents and pour three candles in vessels you choose.",
+   "category": "Workshops",
+   "image": null,
+   "variations": [
+    {
+     "id": "w3a",
+     "name": "Sun Jan 18 \u00b7 2:00 PM",
+     "price": 5500,
+     "available": 8
+    }
+   ]
+  },
+  {
+   "id": "p1",
+   "name": "Speckled Stoneware Mug",
+   "description": "Wheel-thrown, 12 oz, dishwasher safe.",
+   "category": "Shop",
+   "image": null,
+   "variations": [
+    {
+     "id": "p1a",
+     "name": "Regular",
+     "price": 3200,
+     "available": 14
+    }
+   ],
+   "images": [
+    "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20300%27%3E%3Crect%20width%3D%27400%27%20height%3D%27300%27%20fill%3D%27%23c8643c%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27160%27%20font-size%3D%2728%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27Georgia%27%3EMug%20%E2%80%93%20front%3C/text%3E%3C/svg%3E",
+    "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20300%27%3E%3Crect%20width%3D%27400%27%20height%3D%27300%27%20fill%3D%27%238a6f5a%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27160%27%20font-size%3D%2728%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27Georgia%27%3EMug%20%E2%80%93%20side%3C/text%3E%3C/svg%3E",
+    "data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%20400%20300%27%3E%3Crect%20width%3D%27400%27%20height%3D%27300%27%20fill%3D%27%235b7a6a%27/%3E%3Ctext%20x%3D%27200%27%20y%3D%27160%27%20font-size%3D%2728%27%20text-anchor%3D%27middle%27%20fill%3D%27white%27%20font-family%3D%27Georgia%27%3EMug%20%E2%80%93%20top%3C/text%3E%3C/svg%3E"
+   ]
+  },
+  {
+   "id": "p2",
+   "name": "Studio Tote",
+   "description": "Heavy canvas tote, screen-printed in house.",
+   "category": "Shop",
+   "image": null,
+   "variations": [
+    {
+     "id": "p2a",
+     "name": "Natural",
+     "price": 2400,
+     "available": 30
+    },
+    {
+     "id": "p2b",
+     "name": "Indigo",
+     "price": 2400,
+     "available": 9
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "name": "Take-Home Clay Kit",
+   "description": "2 lb air-dry clay, tools and a how-to card.",
+   "category": "Shop",
+   "image": null,
+   "variations": [
+    {
+     "id": "p3a",
+     "name": "Kit",
+     "price": 2800,
+     "available": null
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "name": "Gift Card",
+   "description": "Good for any workshop or product.",
+   "category": "Shop",
+   "image": null,
+   "variations": [
+    {
+     "id": "p4a",
+     "name": "$50",
+     "price": 5000,
+     "available": null
+    },
+    {
+     "id": "p4b",
+     "name": "$100",
+     "price": 10000,
+     "available": null
+    }
+   ]
+  }
+ ]
+}
